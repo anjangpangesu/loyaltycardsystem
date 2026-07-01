@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Loyalty & Spin Wheel</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3Cpath fill='%234f46e5' d='M309 106c11.4-7 19-19.7 19-34c0-22.1-17.9-40-40-40s-40 17.9-40 40c0 14.4 7.6 27 19 34L209.7 220.6c-9.1 18.2-32.7 23.4-48.6 10.7L72 160c5-6.7 8-15 8-24c0-22.1-17.9-40-40-40S0 113.9 0 136s17.9 40 40 40c.2 0 .5 0 .7 0L86.4 427.4c5.5 30.4 32 52.6 63 52.6H426.6c30.9 0 57.4-22.1 63-52.6L535.3 176c.2 0 .5 0 .7 0c22.1 0 40-17.9 40-40s-17.9-40-40-40s-40 17.9-40 40c0 9 3 17.3 8 24l-89.1 71.3c-15.9 12.7-39.5 7.5-48.6-10.7L309 106z'/%3E%3C/svg%3E" type="image/svg+xml">
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-200 flex h-screen overflow-hidden">
+
+    <!-- Login Overlay -->
+    <div id="loginOverlay" class="fixed inset-0 bg-gray-50 dark:bg-gray-900 z-50 flex items-center justify-center p-4 transition-opacity duration-300">
+        <div class="bg-white dark:bg-gray-800 w-full max-w-md rounded-2xl shadow-xl p-8 border border-gray-100 dark:border-gray-700 text-center">
+            <div class="w-24 h-24 mx-auto mb-4 flex items-center justify-center">
+                <img src="assets/Logo.png" alt="Logo" class="w-full h-full object-contain drop-shadow-sm">
+            </div>
+            <h2 class="text-2xl font-bold mb-2">Snaz Store</h2>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">Silakan login untuk mengakses dashboard.</p>
+
+            <form id="formLogin" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Email</label>
+                    <input type="email" id="loginEmail" required class="w-full p-3 bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-brand-500 focus:border-brand-500 outline-none transition" placeholder="Masukkan email">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Password</label>
+                    <input type="password" id="loginPassword" required class="w-full p-3 bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-brand-500 focus:border-brand-500 outline-none transition" placeholder="Masukkan password">
+                </div>
+                <button type="submit" id="btnLoginSubmit" class="w-full py-3 bg-brand-600 text-white font-bold rounded-lg hover:bg-brand-700 transition shadow-lg shadow-brand-500/30 flex items-center justify-center gap-2 mt-6">
+                    <i class="fa-solid fa-sign-in-alt"></i> Masuk
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col transition-all duration-300 transform -translate-x-full md:translate-x-0 fixed md:relative z-40 h-full">
+        <div class="h-16 flex items-center justify-between px-4 border-b border-gray-200 dark:border-gray-700">
+            <div class="font-bold text-xl text-brand-600 dark:text-brand-400 flex items-center">
+                <img src="assets/Logo.png" alt="Logo" class="h-8 w-auto mr-2 object-contain"> Royal App
+            </div>
+            <button id="sidebarClose" class="md:hidden text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-2 px-3">
+                <li>
+                    <a href="#" data-target="dashboard" class="menu-item active flex items-center p-3 rounded-lg transition bg-brand-600 text-white shadow-md font-semibold">
+                        <i class="fa-solid fa-chart-line w-6 text-center"></i>
+                        <span class="ml-3">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-target="pelanggan" class="menu-item flex items-center p-3 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                        <i class="fa-solid fa-users w-6 text-center"></i>
+                        <span class="ml-3">Pelanggan</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-target="spinwheel" class="menu-item flex items-center p-3 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                        <i class="fa-solid fa-dharmachakra w-6 text-center"></i>
+                        <span class="ml-3">Spin Wheel</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-target="pengaturan" class="menu-item flex items-center p-3 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                        <i class="fa-solid fa-cog w-6 text-center"></i>
+                        <span class="ml-3">Pengaturan</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+    <!-- Overlay for mobile sidebar -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 hidden md:hidden"></div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col overflow-hidden relative">
+        <!-- Header -->
+        <header class="h-16 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between px-6 z-10 shrink-0">
+            <div class="flex items-center">
+                <button id="sidebarToggle" class="md:hidden mr-4 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h1 id="headerTitle" class="text-xl font-semibold">Dashboard</h1>
+            </div>
+            <div class="flex flex-col items-end text-sm text-gray-500 dark:text-gray-400">
+                <span id="headerDate" class="font-medium text-gray-700 dark:text-gray-300 hidden sm:block"></span>
+                <span id="headerTime" class="font-bold text-brand-600 dark:text-brand-400"></span>
+            </div>
+        </header>
+
+        <!-- Pages Content -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6 relative">
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="page-section active block">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 border border-gray-100 dark:border-gray-700 hover:shadow-md transition">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Pelanggan</p>
+                                <h3 id="statTotalPelanggan" class="text-2xl font-bold mt-1 text-gray-800 dark:text-white">0</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-400">
+                                <i class="fa-solid fa-users text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 border border-gray-100 dark:border-gray-700 hover:shadow-md transition">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Belum Spin Wheel</p>
+                                <h3 id="statBelumSpin" class="text-2xl font-bold mt-1 text-gray-800 dark:text-white">0</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center text-orange-600 dark:text-orange-400">
+                                <i class="fa-solid fa-gift text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 border border-gray-100 dark:border-gray-700 hover:shadow-md transition">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Sudah Spin Wheel</p>
+                                <h3 id="statSudahSpin" class="text-2xl font-bold mt-1 text-gray-800 dark:text-white">0</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center text-green-600 dark:text-green-400">
+                                <i class="fa-solid fa-check-circle text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                    <h3 class="text-lg font-semibold mb-4">Informasi Aplikasi</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Aplikasi PWA Pendataan Pelanggan Loyal & Spin Wheel.</p>
+                    <ul class="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                        <li>Setiap transaksi Rp 20.000 mendapatkan 1 stamp.</li>
+                        <li>Maksimal 1 stamp per hari per pelanggan.</li>
+                        <li>Kumpulkan 10 stamp untuk bermain Spin Wheel.</li>
+                        <li>Setelah bermain Spin Wheel, stamp di-reset dan pelanggan perlu mencetak kartu baru.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Pelanggan Section -->
+            <section id="pelanggan" class="page-section hidden">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col h-full sm:h-auto min-h-[500px]">
+                    <div class="p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shrink-0">
+                        <h2 class="text-lg font-semibold">Daftar Pelanggan</h2>
+                        <div class="flex gap-2 w-full sm:w-auto">
+                            <button id="btnScanQR" class="flex-1 sm:flex-none justify-center px-2 sm:px-4 py-2 text-xs sm:text-base bg-brand-100 text-brand-700 dark:bg-gray-700 dark:text-gray-200 rounded-lg hover:bg-brand-200 dark:hover:bg-gray-600 transition flex items-center gap-1 sm:gap-2">
+                                <i class="fa-solid fa-qrcode"></i> Scan QR
+                            </button>
+                            <button id="btnPrintSelected" class="flex-1 sm:flex-none justify-center px-2 sm:px-4 py-2 text-xs sm:text-base bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition flex items-center gap-1 sm:gap-2 border border-gray-200 dark:border-gray-600">
+                                <i class="fa-solid fa-print"></i> Print Terpilih
+                            </button>
+                            <button id="btnAddPelanggan" class="flex-1 sm:flex-none justify-center px-2 sm:px-4 py-2 text-xs sm:text-base bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition flex items-center gap-1 sm:gap-2 shadow-sm shadow-brand-500/30">
+                                <i class="fa-solid fa-plus"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto flex-1">
+                        <table class="w-full text-left border-collapse min-w-[600px]">
+                            <thead>
+                                <tr class="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 text-sm">
+                                    <th class="p-4 w-10"><input type="checkbox" id="selectAllCustomers" class="rounded border-gray-300"></th>
+                                    <th class="p-4 font-medium whitespace-nowrap">Nama & ID</th>
+                                    <th class="p-4 font-medium whitespace-nowrap">Kategori</th>
+                                    <th class="p-4 font-medium text-center whitespace-nowrap">Stamp</th>
+                                    <th class="p-4 font-medium text-right whitespace-nowrap">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablePelangganBody" class="divide-y divide-gray-200 dark:divide-gray-700 text-sm">
+                                <!-- Data will be injected here -->
+                                <tr>
+                                    <td colspan="4" class="p-8 text-center text-gray-500">Memuat data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Spin Wheel Section -->
+            <section id="spinwheel" class="page-section hidden">
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <div class="xl:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 flex flex-col items-center justify-center relative overflow-hidden min-h-[500px]">
+                        <h2 class="text-xl font-bold mb-6">Wheel of Fortune</h2>
+                        <div class="relative w-72 h-72 sm:w-96 sm:h-96 my-4">
+                            <!-- Canvas for wheel -->
+                            <canvas id="wheelCanvas" width="400" height="400" class="w-full h-full shadow-lg rounded-full border-4 border-brand-500 dark:border-brand-600 bg-gray-100 dark:bg-gray-700 transition-transform"></canvas>
+                            <!-- Pointer -->
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4 z-10 text-brand-600 drop-shadow-md">
+                                <i class="fa-solid fa-caret-down text-5xl"></i>
+                            </div>
+                            <!-- Center dot -->
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-brand-600 rounded-full border-4 border-white dark:border-gray-800 z-10 shadow-inner"></div>
+                        </div>
+                        <button id="btnSpin" class="mt-8 px-8 py-3 bg-gradient-to-r from-brand-500 to-indigo-600 text-white text-lg font-bold rounded-full shadow-lg shadow-brand-500/40 hover:-translate-y-1 hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                            SPIN SEKARANG
+                        </button>
+
+                        <!-- Confetti container -->
+                        <div id="confettiContainer" class="absolute inset-0 pointer-events-none z-20 overflow-hidden"></div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                            <h2 class="text-lg font-semibold mb-4">Pilih Pelanggan</h2>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">Hanya pelanggan dengan 10 stamp (atau lebih) dan belum spin yang tampil.</p>
+                            <select id="spinCustomerSelect" class="w-full p-2.5 bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white rounded-lg focus:ring-brand-500 focus:border-brand-500 mb-4 outline-none">
+                                <option value="">-- Pilih Pelanggan --</option>
+                            </select>
+
+                            <div id="spinResultCard" class="hidden mt-4 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg text-center transform transition-all scale-95 opacity-0">
+                                <p class="text-sm text-green-800 dark:text-green-300 mb-1">Selamat!</p>
+                                <p id="spinResultText" class="text-lg font-bold text-green-600 dark:text-green-400">Hadiah Utama</p>
+                                <button id="btnClaimPrize" class="mt-4 w-full px-4 py-2 bg-green-600 text-white rounded-lg text-sm hover:bg-green-700 transition shadow">Klaim & Reset Stamp</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <h2 class="text-lg font-semibold">Item Hadiah</h2>
+                                <button id="btnEditWheel" class="text-brand-600 dark:text-brand-400 hover:underline text-sm"><i class="fa-solid fa-pen"></i> Edit</button>
+                            </div>
+                            <ul id="wheelItemsList" class="space-y-2 text-sm max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                                <!-- Wheel items will be injected here -->
+                                <li class="text-gray-500 italic">Memuat item...</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pengaturan Section -->
+            <section id="pengaturan" class="page-section hidden">
+                <div class="max-w-xl bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                    <h2 class="text-lg font-semibold mb-6">Pengaturan Aplikasi</h2>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between pb-6 border-b border-gray-100 dark:border-gray-700">
+                            <div>
+                                <p class="font-medium">Tema Tampilan</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Beralih mode terang/gelap</p>
+                            </div>
+                            <button id="btnToggleTheme" class="relative inline-flex items-center h-8 rounded-full w-14 transition-colors bg-gray-300 dark:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 dark:focus:ring-offset-gray-800 shrink-0">
+                                <span class="sr-only">Toggle Dark Mode</span>
+                                <span id="themeToggleSlider" class="inline-block w-6 h-6 transform bg-white rounded-full transition-transform translate-x-1 shadow-md flex items-center justify-center">
+                                    <i class="fa-solid fa-sun text-yellow-500 text-xs block dark:hidden"></i>
+                                    <i class="fa-solid fa-moon text-blue-500 text-xs hidden dark:block"></i>
+                                </span>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between pb-6 border-b border-gray-100 dark:border-gray-700">
+                            <div>
+                                <p class="font-medium">Muat Ulang Data</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Sinkronisasi data terbaru</p>
+                            </div>
+                            <button id="btnRefreshData" class="px-3 py-1.5 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-200 dark:hover:bg-gray-600 transition text-sm flex items-center shrink-0">
+                                <i class="fa-solid fa-sync-alt mr-2"></i> Refresh
+                            </button>
+                        </div>
+
+                        <div class="pb-6 border-b border-gray-100 dark:border-gray-700">
+                            <p class="font-medium mb-2">Web App URL (Google Apps Script)</p>
+                            <input type="text" id="inputWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 text-sm bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-brand-500 focus:border-brand-500 outline-none">
+                            <p class="text-xs text-gray-500 mt-1">Kosongkan untuk menggunakan penyimpanan lokal sementara.</p>
+                            <button id="btnSaveUrl" class="mt-2 px-3 py-1.5 bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-400 rounded text-sm hover:bg-brand-200 transition">Simpan URL</button>
+                        </div>
+
+                        <div class="pt-2">
+                            <button id="btnLogout" class="w-full px-4 py-2.5 bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/40 transition font-medium flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-sign-out-alt"></i> Logout Akun
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add/Edit Customer Modal -->
+    <div id="modalCustomer" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 w-full max-w-md rounded-xl shadow-xl overflow-hidden transform transition-all scale-95 opacity-0 duration-200">
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+                <h3 id="modalCustomerTitle" class="text-lg font-semibold">Tambah Pelanggan</h3>
+                <button class="modal-close text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 focus:outline-none">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <form id="formCustomer">
+                    <input type="hidden" id="custId">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Nama Lengkap</label>
+                        <input type="text" id="custName" required class="w-full p-2.5 bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-brand-500 focus:border-brand-500 outline-none">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Kategori</label>
+                        <select id="custCategory" class="w-full p-2.5 bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-brand-500 focus:border-brand-500 outline-none">
+                            <option value="Top Up Games">Top Up Games</option>
+                            <option value="Top Up Aplikasi Premium">Top Up Aplikasi Premium</option>
+                            <option value="PPOB">PPOB</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-1">Keterangan</label>
+                        <textarea id="custDesc" rows="2" class="w-full p-2.5 bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg focus:ring-brand-500 focus:border-brand-500 outline-none" placeholder="Opsional"></textarea>
+                    </div>
+
+                    <div class="flex justify-end gap-3 mt-6">
+                        <button type="button" class="modal-close px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition">Batal</button>
+                        <button type="submit" id="btnSaveCustomer" class="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition flex items-center gap-2">
+                            <i class="fa-solid fa-save"></i> Simpan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Wheel Items Modal -->
+    <div id="modalWheel" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 w-full max-w-md rounded-xl shadow-xl overflow-hidden transform transition-all flex flex-col max-h-[90vh] scale-95 opacity-0 duration-200">
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+                <h3 class="text-lg font-semibold">Edit Isi Spin Wheel</h3>
+                <button class="modal-close text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 focus:outline-none">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6 flex-1 overflow-y-auto">
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Tambahkan item untuk roda putar (Minimal 2). Warna akan otomatis dihasilkan.</p>
+
+                <div id="wheelItemsContainer" class="space-y-3 mb-4">
+                    <!-- Dynamic input fields injected by JS -->
+                </div>
+
+                <button type="button" id="btnAddWheelItem" class="w-full py-2 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition text-sm flex items-center justify-center gap-1">
+                    <i class="fa-solid fa-plus"></i> Tambah Item
+                </button>
+            </div>
+            <div class="px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/80 flex justify-end gap-3">
+                <button type="button" class="modal-close px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition">Batal</button>
+                <button type="button" id="btnSaveWheel" class="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition flex items-center gap-2">
+                    <i class="fa-solid fa-save"></i> Simpan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Scanner Modal -->
+    <div id="modalScan" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 w-full max-w-md rounded-xl shadow-xl overflow-hidden transform transition-all scale-95 opacity-0 duration-200">
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+                <h3 class="text-lg font-semibold">Scan QR Card</h3>
+                <button id="btnCloseScanner" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 focus:outline-none">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <div class="p-4">
+                <div id="reader" class="w-full overflow-hidden rounded-lg bg-black min-h-[250px]"></div>
+
+                <div id="scanFeedback" class="mt-4 p-3 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 rounded text-sm text-center hidden">
+                    Sedang mencari QR code...
+                </div>
+
+                <div id="scanResultContainer" class="hidden mt-4 p-4 border border-brand-200 bg-brand-50 dark:bg-brand-900/20 dark:border-brand-800 rounded-lg text-center relative overflow-hidden">
+                    <h4 class="font-bold text-lg mb-1" id="scanCustName">Nama Pelanggan</h4>
+                    <span class="inline-block px-2 py-0.5 rounded text-xs font-medium bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200 mb-3" id="scanCustCategory">VIP</span>
+
+                    <div class="flex flex-col items-center justify-center gap-1 mb-4">
+                        <div class="text-sm text-gray-500">Stamps</div>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-bold text-brand-600 dark:text-brand-400" id="scanStampCount">0</span>
+                            <span class="text-xl text-gray-400">/ 10</span>
+                        </div>
+                        <div id="scanLastStamp" class="text-xs text-gray-500 mt-1">Terakhir stamp: -</div>
+                    </div>
+
+                    <p class="text-xs text-orange-500 mb-4 hidden font-medium bg-orange-50 dark:bg-orange-900/20 p-2 rounded" id="scanStampWarning">Sudah stamp hari ini (maks 1 stamp/hari)</p>
+                    <p class="text-xs text-green-500 mb-4 hidden font-medium bg-green-50 dark:bg-green-900/20 p-2 rounded" id="scanStampReady">Siap untuk Spin Wheel!</p>
+
+                    <div class="flex gap-2 justify-center">
+                        <button id="btnAddStamp" class="flex-1 px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex justify-center items-center gap-2">
+                            <i class="fa-solid fa-stamp"></i> Tambah Stamp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Viewer Modal for printing -->
+    <div id="modalQRView" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 w-full max-w-sm rounded-xl shadow-xl overflow-hidden transform transition-all scale-95 opacity-0 duration-200">
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+                <h3 class="text-lg font-semibold">Print Loyalty Card</h3>
+                <button class="modal-close text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 focus:outline-none">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6 text-center">
+                <p class="mb-4 text-sm text-gray-600 dark:text-gray-400">Kartu ini berisi QR Code yang bisa di-scan untuk menambah stamp.</p>
+                <div class="flex justify-center mb-6">
+                    <div id="qrCodeViewer" class="p-4 bg-white rounded-xl shadow-sm border border-gray-200"></div>
+                </div>
+                <button id="btnPrintCard" class="w-full px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-print"></i> Print Template Card
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Card Template (Hidden in UI, Used for window.print) -->
+    <div id="printArea" class="hidden">
+        <div id="loyaltyCardTemplate" class="loyalty-card">
+            <div class="card-header">
+                <div class="store-brand">
+                    <img src="assets/Logo.png" alt="Logo" style="height: 28px; width: auto; margin-right: 6px; object-fit: contain; background-color: white; padding: 3px; border-radius: 6px;">
+                    <span class="store-name">Snaz Store</span>
+                </div>
+                <h2>LOYALTY CARD</h2>
+                <p>Kumpulkan 10 stamp & putar Wheel of Fortune!</p>
+            </div>
+            <div class="card-body">
+                <div class="customer-info">
+                    <div class="info-group">
+                        <span class="label">Nama</span>
+                        <span class="value" id="printName">Budi Santoso</span>
+                    </div>
+                    <div class="info-group">
+                        <span class="label">ID/Kategori</span>
+                        <span class="value"><span id="printId">CUST-12345</span><br><span id="printCategory">Top Up Games</span></span>
+                    </div>
+                    <div class="info-group print-date-group">
+                        <span class="label">Dicetak Pada</span>
+                        <span class="value print-date-val" id="printDate">-</span>
+                    </div>
+                </div>
+                <div class="qr-container">
+                    <div id="printQR"></div>
+                </div>
+            </div>
+            <div class="card-stamps">
+                <div class="stamp-slot"><span class="slot-num">1</span></div>
+                <div class="stamp-slot"><span class="slot-num">2</span></div>
+                <div class="stamp-slot"><span class="slot-num">3</span></div>
+                <div class="stamp-slot"><span class="slot-num">4</span></div>
+                <div class="stamp-slot"><span class="slot-num">5</span></div>
+                <div class="stamp-slot"><span class="slot-num">6</span></div>
+                <div class="stamp-slot"><span class="slot-num">7</span></div>
+                <div class="stamp-slot"><span class="slot-num">8</span></div>
+                <div class="stamp-slot"><span class="slot-num">9</span></div>
+                <div class="stamp-slot special"><i class="fa-solid fa-gift" style="color:#ffffff"></i><span class="slot-num" style="display:none">10</span></div>
+            </div>
+            <div class="card-footer">
+                Syarat & Ketentuan: 1 Stamp = Belanja Min. 20k. Maks 1 stamp/hari.<br>
+                <span class="validity-text">Berlaku selamanya selagi kartu tidak hilang.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg transform transition-all translate-y-20 opacity-0 z-50 flex items-center gap-3">
+        <i id="toastIcon" class="fa-solid fa-check-circle text-green-400"></i>
+        <span id="toastMsg" class="text-sm font-medium">Berhasil!</span>
+    </div>
+
+    <!-- Scripts -->
+    <!-- QR Code Generator -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- QR Code Scanner -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <!-- Application Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed: ', err));
+            });
+        }
+    </script>
+</body>
+
+</html>

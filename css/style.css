@@ -1,0 +1,265 @@
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #475569;
+}
+
+/* Modal Animations */
+#modalCustomer, #modalWheel, #modalScan, #modalQRView {
+    transition: opacity 0.2s ease-out;
+}
+#modalCustomer > div, #modalWheel > div, #modalScan > div, #modalQRView > div {
+    transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+}
+.modal-active {
+    display: flex !important;
+}
+.modal-active > div {
+    transform: scale(1) !important;
+    opacity: 1 !important;
+}
+
+/* Base Loyalty Card Styles */
+.loyalty-card {
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Colorful gradient background */
+    background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+    color: white;
+    margin: 0 auto;
+    page-break-inside: avoid;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative element */
+.loyalty-card::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+}
+
+.store-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+.store-logo {
+    color: #fcd34d;
+    font-size: 16px;
+}
+.store-name {
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.card-header {
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+}
+.card-header h2 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fcd34d;
+    letter-spacing: 1px;
+}
+.card-header p {
+    margin: 2px 0 0 0;
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.9);
+}
+.card-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+    z-index: 1;
+}
+.customer-info {
+    flex: 1;
+}
+.info-group {
+    margin-bottom: 4px;
+}
+.info-group .label {
+    display: block;
+    font-size: 7px;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    font-weight: bold;
+}
+.info-group .value {
+    display: block;
+    font-size: 10px;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1.2;
+}
+.print-date-group {
+    margin-top: 6px;
+}
+.qr-container {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #fff;
+    padding: 2px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.qr-container img, .qr-container canvas {
+    width: 100%;
+    height: 100%;
+}
+.card-stamps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin-top: 8px;
+    z-index: 1;
+}
+.stamp-slot {
+    border: 1.5px dashed rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    color: rgba(255,255,255,0.5);
+    background: rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+.stamp-slot.special {
+    border: 1.5px solid #fcd34d;
+    background: rgba(252, 211, 77, 0.2);
+    color: #fcd34d;
+}
+.stamp-slot.stamped::after {
+    content: '\f55b'; /* fontawesome stamp */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #10b981; /* Green stamp */
+    font-size: 16px;
+    position: absolute;
+    transform: rotate(-15deg);
+    text-shadow: 0px 0px 2px rgba(255,255,255,0.8);
+}
+.card-footer {
+    font-size: 7px;
+    text-align: center;
+    margin-top: 8px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.3;
+    z-index: 1;
+}
+.validity-text {
+    font-weight: bold;
+    color: #fcd34d;
+}
+
+/* Print Styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #printArea, #printArea * {
+        visibility: visible;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+    #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        display: flex !important;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: flex-start;
+        align-items: flex-start;
+    }
+    
+    .loyalty-card {
+        width: 6cm; 
+        height: 8cm; 
+        margin: 0;
+    }
+
+    .qr-container {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* Screen Preview Adjustments */
+@media screen {
+    .loyalty-card {
+        width: 100%;
+        max-width: 300px;
+        aspect-ratio: 6 / 8;
+    }
+    .store-logo { font-size: 20px; }
+    .store-name { font-size: 18px; }
+    .card-header h2 { font-size: 14px; }
+    .card-header p { font-size: 10px; }
+    .info-group .label { font-size: 9px; }
+    .info-group .value { font-size: 12px; }
+    .qr-container { width: 70px; height: 70px; }
+    .stamp-slot { font-size: 14px; }
+    .stamp-slot.stamped::after { font-size: 24px; }
+    .card-footer { font-size: 9px; }
+}
+
+/* Confetti Animation */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
