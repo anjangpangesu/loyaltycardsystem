@@ -172,6 +172,47 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => modalEl.classList.add('hidden'), 200);
     }
 
+    function customConfirm(message, callback, title = "Konfirmasi", isAlert = false) {
+        const modal = document.getElementById('modalConfirm');
+        const titleEl = document.getElementById('modalConfirmTitle');
+        const msgEl = document.getElementById('modalConfirmMessage');
+        const iconEl = document.getElementById('modalConfirmIcon');
+        let btnOk = document.getElementById('btnConfirmOk');
+        let btnCancel = document.getElementById('btnConfirmCancel');
+        
+        titleEl.innerText = title;
+        msgEl.innerText = message;
+        
+        if(isAlert) {
+            iconEl.className = "fa-solid fa-circle-exclamation text-3xl text-yellow-500";
+            btnCancel.classList.add('hidden');
+        } else {
+            iconEl.className = "fa-solid fa-circle-question text-3xl text-brand-600 dark:text-brand-400";
+            btnCancel.classList.remove('hidden');
+        }
+        
+        // Remove old listeners
+        const newOk = btnOk.cloneNode(true);
+        btnOk.parentNode.replaceChild(newOk, btnOk);
+        btnOk = newOk;
+        
+        const newCancel = btnCancel.cloneNode(true);
+        btnCancel.parentNode.replaceChild(newCancel, btnCancel);
+        btnCancel = newCancel;
+        
+        btnOk.addEventListener('click', () => {
+            closeModal(modal);
+            if(callback) callback(true);
+        });
+        
+        btnCancel.addEventListener('click', () => {
+            closeModal(modal);
+            if(callback) callback(false);
+        });
+        
+        openModal(modal);
+    }
+
     // --- Routing & UI ---
     function bindEvents() {
         // Sidebar Mobile
@@ -210,12 +251,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         
         els.btnLogout.addEventListener('click', () => {
-            if(confirm('Yakin ingin logout?')) {
-                API.logout();
-                els.loginEmail.value = '';
-                els.loginPassword.value = '';
-                els.loginOverlay.classList.remove('hidden');
-            }
+            customConfirm('Yakin ingin logout?', (res) => {
+                if(res) {
+                    API.logout();
+                    els.loginEmail.value = '';
+                    els.loginPassword.value = '';
+                    els.loginOverlay.classList.remove('hidden');
+                }
+            });
         });
 
         // Menu Navigation
@@ -353,11 +396,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.getElementById('btnSaveWheel').addEventListener('click', async () => {
             const inputs = document.querySelectorAll('#wheelItemsContainer > div');
-            if (inputs.length < 2) {
-                alert("Minimal 2 item hadiah.");
-                return;
-            }
-            
             const newItems = [];
             inputs.forEach((div, i) => {
                 newItems.push({
@@ -366,6 +404,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     color: div.querySelector('.wheel-item-color').value
                 });
             });
+
+            if (newItems.length < 2) {
+                customConfirm("Minimal 2 item hadiah.", null, "Peringatan", true);
+                return;
+            }
             
             await API.saveWheelItems(newItems);
             state.wheelItems = newItems;
@@ -479,12 +522,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         document.querySelectorAll('.btn-delete').forEach(btn => {
-            btn.addEventListener('click', async () => {
-                if (confirm('Yakin ingin menghapus pelanggan ini?')) {
-                    await API.deleteCustomer(btn.dataset.id);
-                    showToast('Pelanggan dihapus');
-                    loadData();
-                }
+            btn.addEventListener('click', () => {
+                customConfirm('Yakin ingin menghapus pelanggan ini?', (res) => {
+                    if (res) {
+                        API.deleteCustomer(btn.dataset.id).then(() => {
+                            showToast('Pelanggan dihapus');
+                            loadData();
+                        });
+                    }
+                });
             });
         });
         

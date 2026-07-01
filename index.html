@@ -315,6 +315,23 @@
     </div>
 
     <!-- Modals -->
+    <!-- Confirm/Alert Modal -->
+    <div id="modalConfirm" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-xl w-full max-w-sm shadow-xl overflow-hidden transform transition-all scale-95 opacity-0 duration-200">
+            <div class="p-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-brand-100 dark:bg-gray-700 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto mb-4">
+                    <i id="modalConfirmIcon" class="fa-solid fa-circle-question text-3xl"></i>
+                </div>
+                <h3 id="modalConfirmTitle" class="text-lg font-semibold mb-2">Konfirmasi</h3>
+                <p id="modalConfirmMessage" class="text-gray-600 dark:text-gray-400 text-sm">Apakah Anda yakin?</p>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-700/50 px-6 py-4 flex gap-3 justify-center" id="modalConfirmButtons">
+                <button type="button" id="btnConfirmCancel" class="flex-1 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition border border-gray-200 dark:border-gray-600">Batal</button>
+                <button type="button" id="btnConfirmOk" class="flex-1 px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition">OK</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Add/Edit Customer Modal -->
     <div id="modalCustomer" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-gray-800 w-full max-w-md rounded-xl shadow-xl overflow-hidden transform transition-all scale-95 opacity-0 duration-200">
